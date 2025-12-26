@@ -1,0 +1,68 @@
+/* General Layout */
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f4f7f6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    background: #ffffff;
+    padding: 20px; /* Reduced for mobile */
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+    
+    /* Responsive logic */
+    width: 90%;          /* Occupy 90% of phone width */
+    max-width: 400px;    /* Don't get too big on Desktop */
+    margin: 10px;
+    box-sizing: border-box;
+}
+
+/* SVG Styling - The Magic Part */
+svg {
+    display: block;
+    margin: 0 auto 20px auto;
+    width: 100%;         /* Scales to fit the container */
+    height: auto;        /* Keeps aspect ratio */
+    max-height: 60vh;    /* Prevents flower from being taller than the screen */
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.05));
+}
+
+/* Button Styling */
+button {
+    width: 100%;         /* Wider button is easier to tap on mobile */
+    max-width: 250px;
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: 600;
+    background-color: #e53935;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent; /* Removes blue flash on mobile tap */
+}
+
+button:active {
+    transform: scale(0.95);
+    background-color: #c62828;
+}
+
+/* Extra small screens (iPhone SE / Fold) */
+@media (max-width: 350px) {
+    .container {
+        padding: 15px;
+    }
+    button {
+        font-size: 16px;
+        padding: 12px;
+    }
+}
